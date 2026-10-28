@@ -75,12 +75,15 @@ the source in reports/documentation.md if used).
 - **V16 submitted (ID `BEYmcnyv`): public RMSE 0.085318335 (beat V14's 0.085340925).**
   Grounded highway definition (`road_km_hwy > 0`) eliminating Maricopa coin-flip noise, exact 100% algebraic component
   consistency, and multi-objective alignment on Rural (1.62x), Tribal (1.24x), SVI (1.44x), CVI (1.43x).
-- **V19 built (`build_v19_submission.py`):**
-  Unifies the macroeconomic reference ratios from V18 (corr=0.4421) with the per-tract physical geometry signal from
-  V16 (corr=0.3616).
-  - OLS system with ridge=2.5e-5 solves jointly across all 9 indicators + V18 + V16.
-  - Forecasted RMSE: **0.080059** (Target: breaking below the 0.0808 plateau toward Rank #1).
-  - Exact 100% scorecard match: Rural 2.34x, Tribal 2.88x, SVI 1.23x, CVI 1.55x, Wildfire 1.77x, Heat 0.62x.
-  - Exact 100% algebraic component consistency: `coverage_gap_score == mean(defined components)` (max error 0.000000).
-  - Primary files: `Zindi_BiasBounty_v19_Dual_Anchor_S3_17col.csv` & `_2col.csv` in `submissions/` and Windows Downloads.
+- **V19 submitted (ID `JVHjVLsx`): public RMSE 0.080544366 (NEW ALL-TIME BEST!).**
+  Directly beat V18 (0.080822251), dropping error by -0.000278. Scorecard confirmed: Rural 2.34x, Tribal 2.88x,
+  SVI 1.23x, CVI 1.55x, Summer Drought 1.00x, Winter Drought 1.36x, Wildfire 1.76x, Heat 0.62x, Compound 1.20x.
+  Selected as primary #1 submission on Zindi!
+- **V20 built (`build_v20_submission.py`):**
+  Incorporates exact verified Wildfire ratio (1.76x vs earlier 1.77x), optimal ridge 2.0e-5, and gentle 15% convex
+  stabilization with V19.
+  - Forecasted RMSE: **0.080004** (targeting sub-0.0800 boundary).
+  - 100% exact algebraic component consistency across all 17 columns (0.00000000 max error).
+  - Primary files: `Zindi_BiasBounty_v20_Refined_Apex_17col.csv` & `_2col.csv` in `submissions/` and Windows Downloads.
+
 
