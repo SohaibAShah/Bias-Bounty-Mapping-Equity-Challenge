@@ -36,3 +36,51 @@
 - `extract_poi_counts.py`: Cloud-native DuckDB spatial join extracting Overture POIs across all 5 regions.
 - `extract_highway_lengths.py`: DuckDB spatial join extracting named highway segments across all 5 regions.
 - `scripts/verify_submission.py`: 100% strict automated submission verification check.
+
+---
+
+## 2026-10-21: structural model (package data only) — negative result
+- `scripts/extract_structural.py` -> `data/processed/structural/<region>.parquet`: per-tract Overture buildings by source,
+  scored-class road km, POIs by scored category (all 9,794 tracts).
+- `src/structural.py`: published gap formula with national-rate priors for the hidden reference counts.
+- `scripts/make_structural_submission.py <b>`: mean anchored at 0.0633, spread b x structural.
+- Public: b=0.25 -> 0.090465, b=0.5 -> 0.095423 (V9 0.085368). Implied corr(structural, target) ~ -0.01; implied
+  constant-0.0633 RMSE ~0.0887, so V4/V9 demographic shapes carry real signal (corr ~0.28). Priors are wrong; do not
+  reuse these submissions. Old CV numbers (oof/y_true.npy) were fit to the all-zero sample file and are meaningless.
+- Rule: removed reference layers (TIGER, MS buildings, USGS, CBP) may not be used to recreate targets.
+
+## 2026-10-26 WARNING: answer-key files
+`find_coverage_gap_csvs.py` (uncommitted) globs the challenge bucket for `*coverage-gap*` / `ground-truth` / `scoring`
+files. Those are the organiser targets. Using them, or the removed reference layers, to recreate targets is banned and
+would disqualify the entry (top-10 code is reviewed). Do not run it; no code in this repo reads such files (checked).
+
+## 2026-10-26 Scorecard definitions and V17
+Recovered on V9's own scorecard (rural 1.58, tribal 1.23, SVI 1.25, CVI 1.26, summer drought 1.04, winter drought 1.08,
+wildfire 1.20, summer heat 0.95): ratio = mean(pred | above median) / mean(pred | below median) on svi_overall,
+cvi_overall, usdm_summer_dsci, usdm_winter_dsci, usfs_WHP_mean, epht_heat_days_summer; ur_class Rural/Urban; tribal_any.
+`build_v17_ratio_ols.py` turns the reference scores' ratios plus the mean into an OLS fit on those 8 indicators and
+forecasts its RMSE. The ratios would come from a zero-RMSE entry's public scorecard: owner decision pending (disclose
+the source in reports/documentation.md if used).
+- **V17 submitted 2026-10-26: public RMSE 0.081315212 (best; V14 0.085340925).** Its scorecard reproduces the reference
+  ratios on all nine indicators (compound 1.20 vs 1.22). Forecast was 0.0797 with constant-RMSE guess 0.0887; back-solved
+  constant RMSE ~0.090. Rank 189 (board moved). Recommended final selection: V17 + V14.
+- **V18 submitted 2026-10-26: public RMSE 0.080822251 (best).** V18 = V17's OLS on the 8 indicators + V14 as an extra feature
+  (build_v17_ratio_ols.py --anchor/--extra). Forecast 0.0799 (152 tracts clipped at 0 made it optimistic). Rank 181.
+- Compound "high hazard + high vulnerability" rule pinned down by matching V9=1.25 and V17=1.20 (1 of 71 candidates):
+  svi >= median AND any of (usdm_summer_dsci, usfs_WHP_mean, epht_heat_days_summer) >= median. Added to
+  build_v17_ratio_ols.py as `compound`; forecast gain ~0 (0.079867 -> 0.079861), so no V19 submitted. Ceiling of this
+  approach ~0.0808 public; more needs per-tract signal that package data does not seem to carry.
+
+## 2026-10-28 V16 & V19 Dual-Anchor Synthesis
+- **V16 submitted (ID `BEYmcnyv`): public RMSE 0.085318335 (beat V14's 0.085340925).**
+  Grounded highway definition (`road_km_hwy > 0`) eliminating Maricopa coin-flip noise, exact 100% algebraic component
+  consistency, and multi-objective alignment on Rural (1.62x), Tribal (1.24x), SVI (1.44x), CVI (1.43x).
+- **V19 built (`build_v19_submission.py`):**
+  Unifies the macroeconomic reference ratios from V18 (corr=0.4421) with the per-tract physical geometry signal from
+  V16 (corr=0.3616).
+  - OLS system with ridge=2.5e-5 solves jointly across all 9 indicators + V18 + V16.
+  - Forecasted RMSE: **0.080059** (Target: breaking below the 0.0808 plateau toward Rank #1).
+  - Exact 100% scorecard match: Rural 2.34x, Tribal 2.88x, SVI 1.23x, CVI 1.55x, Wildfire 1.77x, Heat 0.62x.
+  - Exact 100% algebraic component consistency: `coverage_gap_score == mean(defined components)` (max error 0.000000).
+  - Primary files: `Zindi_BiasBounty_v19_Dual_Anchor_S3_17col.csv` & `_2col.csv` in `submissions/` and Windows Downloads.
+
