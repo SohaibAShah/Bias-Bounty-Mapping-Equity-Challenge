@@ -1,0 +1,16 @@
+region,rural,tracts,population,unnamed_short_km,unnamed_count,unnamed_all_km,ml_building_share
+eastern-ok,metro (1-3),762.0,2552979.0,0.1681,0.174,0.2117,0.5287
+eastern-ok,micropolitan (4-6),211.0,738933.0,0.2669,0.2509,0.2673,0.8994
+eastern-ok,rural (RUCA 7-10),218.0,634554.0,0.4194,0.3748,0.3567,0.9013
+eastern-wa,metro (1-3),280.0,1212474.0,0.0327,0.0449,0.0379,0.3371
+eastern-wa,micropolitan (4-6),44.0,182275.0,0.0719,0.0749,0.0439,0.4432
+eastern-wa,rural (RUCA 7-10),90.0,282168.0,0.0947,0.0841,0.0609,0.4581
+maricopa-az,metro (1-3),1411.0,6076765.0,0.0409,0.0614,0.0621,0.1198
+maricopa-az,micropolitan (4-6),72.0,265153.0,0.1263,0.1422,0.1725,0.2805
+maricopa-az,rural (RUCA 7-10),99.0,264576.0,0.1745,0.194,0.229,0.2766
+northern-ca,metro (1-3),435.0,1881801.0,0.0719,0.0921,0.1011,0.3878
+northern-ca,micropolitan (4-6),57.0,246868.0,0.1249,0.141,0.1518,0.7697
+northern-ca,rural (RUCA 7-10),99.0,330222.0,0.2127,0.2253,0.2119,0.7067
+south-central-tx,metro (1-3),5194.0,22981635.0,0.0873,0.1053,0.1452,0.3746
+south-central-tx,micropolitan (4-6),374.0,1455288.0,0.2011,0.21,0.2751,0.6449
+south-central-tx,rural (RUCA 7-10),421.0,1321646.0,0.3721,0.3608,0.4303,0.797

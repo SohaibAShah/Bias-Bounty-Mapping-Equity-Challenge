@@ -1,0 +1,11 @@
+region,tribal,tracts,population,unnamed_short_km,unnamed_count,unnamed_all_km,ml_building_share
+eastern-ok,non-tribal,386.0,1253024.0,0.1815,0.1923,0.2633,0.3522
+eastern-ok,tribal,805.0,2673442.0,0.3036,0.2838,0.3014,0.82
+eastern-wa,non-tribal,398.0,1613684.0,0.0464,0.0531,0.0373,0.3838
+eastern-wa,tribal,16.0,63233.0,0.2183,0.1881,0.1488,0.3152
+maricopa-az,non-tribal,1545.0,6478223.0,0.054,0.0737,0.1008,0.1348
+maricopa-az,tribal,37.0,128271.0,0.2671,0.2781,0.2708,0.4448
+northern-ca,non-tribal,576.0,2395389.0,0.1173,0.134,0.1641,0.5056
+northern-ca,tribal,15.0,63502.0,0.1943,0.2178,0.2222,0.5844
+south-central-tx,non-tribal,5988.0,25753660.0,0.1451,0.1592,0.2607,0.4434
+south-central-tx,tribal,1.0,4909.0,0.107,0.1308,0.1333,0.6504

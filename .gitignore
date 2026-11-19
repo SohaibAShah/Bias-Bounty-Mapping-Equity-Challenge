@@ -10,3 +10,8 @@ catboost_info/
 
 # large artefacts
 /models/
+
+data/
+models/
+venv/
+*.zip

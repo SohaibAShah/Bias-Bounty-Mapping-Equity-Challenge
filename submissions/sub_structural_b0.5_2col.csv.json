@@ -1,0 +1,30 @@
+{
+  "created": "2026-10-21T12:22:46",
+  "b": 0.5,
+  "mean_anchor": 0.0633,
+  "params": {
+    "cbp_per_capita": 0.025,
+    "cbp_sigma": 0.6,
+    "fire_per_capita": 0.00015625,
+    "fire_per_km2": 0.0025,
+    "school_per_capita": 0.000392156862745098,
+    "fire_detect": 0.7,
+    "school_detect": 0.9,
+    "ems_detect": 1.0,
+    "bldg_rho": 1.05,
+    "bldg_sigma": 0.1,
+    "hwy_missing_p": 0.03,
+    "hwy_sec_only_p": 0.3,
+    "hwy_sec_share": 0.5,
+    "hwy_noise_km": 0.2,
+    "n_mc": 400,
+    "seed": 0
+  },
+  "script_sha256": "c3f73c7f505cf0f1681e9f99b51ce3bc6e4aac307bc003e2d4b06ec75b67debc",
+  "model_sha256": "0aa6fafe784adae20b3542717a197aba5496317b1f6d19a1c7901981dba6ad31",
+  "pred_mean": 0.0633,
+  "pred_std": 0.03472303904397614,
+  "pred_min": 0.019540999274189605,
+  "pred_max": 0.5104728875411858,
+  "file_sha256": "50d1ab81a005574bc2bd89e0e10fedf12917c24f61184db9511d474c9a733f2d"
+}
