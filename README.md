@@ -142,7 +142,7 @@ Follow these steps to reproduce the solution from scratch:
 
 ### Step 1: Virtual Environment Setup
 ```bash
-cd /path/to/Zindigi_BiasBounty
+cd /path/to/Zindi_BiasBounty
 
 python3 -m venv .venv
 source .venv/bin/activate
