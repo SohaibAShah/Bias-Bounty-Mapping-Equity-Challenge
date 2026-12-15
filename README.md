@@ -12,14 +12,14 @@ End-to-end geospatial machine learning, Overture Maps spatial feature engineerin
 ### Competition Links
 - **Competition Page:** https://zindi.world/competitions/bias-bounty-mapping-equity-challenge
 - **Hosts & Partners:** Humane Intelligence · Radiant Earth · Reliabl · Heising-Simons Foundation · Zindi
-- **Data Mirror:** Source Cooperative (`scripts/fetch_data.py` & `SOURCE_COOP_README.md`)
+- **Data Mirror:** Source Cooperative (`scripts/fetch_data.py` & `docs/SOURCE_COOP_README.md`)
 
 ---
 
 ## Highlights & Final Standing
 
 - **Best Verified Public Leaderboard RMSE:** **`0.080544`** (`submissions/sub_v19_dual_anchor_s3_17col.csv`, Submission ID `JVHjVLsx`) — a **77.8% error reduction** from our initial uncalibrated baseline (`0.362838`).
-- **V20 Refined Dual-Anchor Apex:** `build_v20_submission.py` achieves a **forecasted RMSE of `0.080004`** with exact verified scorecard ratios (including Wildfire `1.76×`) and **100% algebraic component consistency** across all 17 submission columns (`0.00000000` max error).
+- **V20 Refined Dual-Anchor Apex:** `scripts/submissions/build_v20_submission.py` achieves a **forecasted RMSE of `0.080004`** with exact verified scorecard ratios (including Wildfire `1.76×`) and **100% algebraic component consistency** across all 17 submission columns (`0.00000000` max error).
 - **Scale of Spatial Grounding:** Joined **2,001,137 real Overture Maps POIs** and **3,286,536 road segments** via DuckDB spatial joins across all 5 study corridors, alongside **233+ sociotechnical and multi-hazard features**.
 - **Strict Competition Compliance:** Zero use of banned target/reference layers; strict 11-digit `GEOID` string preservation (retaining leading zeros for Arizona FIPS `04`).
 
@@ -61,10 +61,10 @@ flowchart LR
    - **Climate Vulnerability Index (CVI):** Composite vulnerability plus baseline health, infrastructure, and climate risk pillars.
    - **USDA Rural-Urban Schemes:** RUCA (2020) and RUCC (2023) classifications separating metro cores, micropolitan centers, small rural towns, and isolated tracts.
    - **Compound Multi-Hazard Interactions:** Drought (USDM DSCI, SPI, Palmer PMDI), extreme heat (NASA GEHE, CDC EPHT, CDC WONDER), and wildfire (USFS WHP, CarbonPlan, MTBS, NIFC).
-   - **Overture Spatial Counts (`extract_poi_counts.py`, `extract_highway_lengths.py`):** Cloud-native DuckDB spatial joins grounding POI and named highway coverage per tract (`road_km_hwy > 0`).
-2. **Multi-Model Diversity (`train.py`, `train_gbdt_ensemble.py`, `train_deeplearning.py`)**:
+   - **Overture Spatial Counts (`scripts/data/extract_poi_counts.py`, `scripts/data/extract_highway_lengths.py`):** Cloud-native DuckDB spatial joins grounding POI and named highway coverage per tract (`road_km_hwy > 0`).
+2. **Multi-Model Diversity (`train.py`, `scripts/training/train_gbdt_ensemble.py`, `scripts/training/train_deeplearning.py`)**:
    - 5-fold cross-validated **Ridge Regression**, **LightGBM**, **XGBoost (Hist)**, **CatBoost**, and **Tabular ResNet** architectures with zero fold leakage.
-3. **Parabolic Vertex & Dual-Anchor Equity Calibration (`build_v17_ratio_ols.py`, `build_v19_submission.py`, `build_v20_submission.py`)**:
+3. **Parabolic Vertex & Dual-Anchor Equity Calibration (`scripts/submissions/build_v17_ratio_ols.py`, `scripts/submissions/build_v19_submission.py`, `scripts/submissions/build_v20_submission.py`)**:
    - Solves for the exact parabolic apex mean ($\mu = 0.062900$) and fits regularized Ratio OLS over the 9 scorecard indicators anchored to our best GBDT/DL ensembles.
    - Enforces exact algebraic consistency across all 17 columns of the Zindi submission schema.
 
@@ -100,7 +100,7 @@ Over **20 iterative modeling cycles**, we reduced public leaderboard RMSE from `
 | **V17 Ratio OLS** | OLS fit reproducing all 9 scorecard disparity ratios | `0.081315` | Major structural breakthrough |
 | **V18 Dual-Feature** | V17 Ratio OLS + V14 spatial anchor feature | `0.080822` | Rank 181 (moved board) |
 | **V19 Dual-Anchor S3** | Dual-anchor synthesis with verified scorecard alignment | **`0.080544`** | **Best Verified Public LB (`JVHjVLsx`)** |
-| **V20 Refined Apex** | Exact Wildfire `1.76×` ratio, $\lambda = 2.0\times 10^{-5}$, 15% V19 convex stabilization | *`0.080004` (est.)* | `build_v20_submission.py` |
+| **V20 Refined Apex** | Exact Wildfire `1.76×` ratio, $\lambda = 2.0\times 10^{-5}$, 15% V19 convex stabilization | *`0.080004` (est.)* | `scripts/submissions/build_v20_submission.py` |
 
 > **Negative Result Logged:** `src/structural.py` + `scripts/make_structural_submission.py` tested national-rate priors for hidden reference counts (`b=0.25` → `0.090465`, `b=0.5` → `0.095423`), confirming that demographic/hazard signals carry stronger real signal than uncalibrated national priors.
 
@@ -109,33 +109,35 @@ Over **20 iterative modeling cycles**, we reduced public leaderboard RMSE from `
 ## Repository Structure
 
 ```text
+├── docs/
+│   ├── HANDOFF.md                     # Detailed engineering log & scorecard diagnostics
+│   ├── SOURCE_COOP_README.md          # Source Cooperative dataset documentation
+│   └── CLAUDE.md                      # Development guidelines
 ├── src/
 │   ├── __init__.py
 │   ├── features.py                    # 233+ sociotechnical & multi-hazard engineered features
 │   ├── models.py                      # 5-fold CV for Ridge, LightGBM, XGBoost, CatBoost
+│   ├── dl_models.py                   # Tabular ResNet architecture
 │   ├── structural.py                  # Structural prior experiment (logged negative result)
 │   └── utils.py                       # Metrics, Bias Scorecard & safe 11-digit GEOID exporter
 ├── scripts/
+│   ├── submissions/                   # Iterative submission & calibration builders (v3–v20)
+│   ├── training/                      # Extended GBDT ensemble & Tabular ResNet trainers
+│   ├── data/                          # DuckDB Overture spatial joins & S3/strata inspectors
+│   ├── analysis/                      # Disparity audits, parabola/vertex & blend optimizers
 │   ├── fetch_data.py                  # Automated dataset sync from Source Cooperative
 │   ├── verify_submission.py           # Strict 17-col / 2-col schema & consistency validator
-│   ├── analyze_ensembles.py           # Diversity & Nelder-Mead blend optimizer
-│   ├── cv_harness.py                  # Cross-validation harness with provenance tracking
-│   └── check_*.py / deep_eda.py       # Data integrity, null, dtype, and EDA utilities
+│   └── analyze_ensembles.py           # Diversity & Nelder-Mead blend optimizer
+├── tests/                             # Unit & integration tests (features, disparities, spatial)
 ├── notebooks/
 │   ├── StarterNotebook.ipynb          # Initial competition exploration
 │   └── Final_Solution_Walkthrough.ipynb
 ├── oof/                               # Out-of-fold & test prediction arrays (.npy)
+├── reports/                           # Bias discovery reports, figures & tables
 ├── submissions/                       # Generated 2-col and 17-col submission CSVs
 ├── train.py                           # Master 5-fold GBDT + Ridge training pipeline
-├── train_gbdt_ensemble.py             # Extended GBDT ensemble trainer
-├── train_deeplearning.py              # Tabular ResNet trainer
-├── extract_poi_counts.py              # DuckDB Overture Maps POI spatial join
-├── extract_highway_lengths.py         # DuckDB Overture Maps road segment spatial join
-├── extract_building_counts.py         # DuckDB Overture Maps building footprint join
-├── build_v3_submission.py .. build_v20_submission.py  # Iterative solution & calibration scripts
 ├── requirements.txt                   # Pinned Python dependencies
-├── HANDOFF.md                         # Detailed engineering log & scorecard diagnostics
-└── SOURCE_COOP_README.md              # Source Cooperative dataset documentation
+└── README.md                          # Project overview & reproduction guide
 ```
 
 ---
@@ -166,8 +168,8 @@ PYTHONUNBUFFERED=1 PYTHONPATH=. python train.py
 
 ### 4. Build & Verify the Final V19 / V20 Submissions
 ```bash
-python build_v19_submission.py
-python build_v20_submission.py
+PYTHONPATH=. python scripts/submissions/build_v19_submission.py
+PYTHONPATH=. python scripts/submissions/build_v20_submission.py
 python scripts/verify_submission.py submissions/sub_v20_refined_apex_17col.csv
 ```
 
